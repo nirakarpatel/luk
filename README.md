@@ -13,6 +13,10 @@ har naam mein dost:
     bolo swagat(naam)
 ```
 
+[![IDEAZIN presents Luk Programming • Watch the one-minute teaser](media/luk-loop.webp)](https://raw.githubusercontent.com/nirakarpatel/luk/main/media/Luk-IDEAZIN-60s.mp4)
+
+[Watch the full teaser with sound](https://raw.githubusercontent.com/nirakarpatel/luk/main/media/Luk-IDEAZIN-60s.mp4) · [Video file](media/Luk-IDEAZIN-60s.mp4) · 60 seconds · 1080p
+
 ## Try Luk on Windows
 
 Download the [Windows x64 preview 0.4.0-dev](rust/dist/luk-0.4.0-dev-windows-x64.zip) and [SHA-256 checksum](rust/dist/luk-0.4.0-dev-windows-x64.zip.sha256). Extract the ZIP and run these commands in PowerShell from the extracted folder.
