@@ -1,0 +1,6 @@
+function work(n):
+    return sum(range(n))
+
+first_job = async("work", 100)
+next_job = spawn("work", 50)
+print(await(first_job) + await(next_job))

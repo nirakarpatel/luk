@@ -1,6 +1,6 @@
 # LUK | Apni Boli. Apna Code.
 
-The 0.2.0-dev preview includes conversational input, list iteration, functions, comparisons and repetition. Maps, structured model results and the public beta checks remain open.
+The 0.4.0-dev release implements initial versions of all nine extended language milestones. See FEATURES.md for scope and limitations. Public releases still require the beta checks below.
 
 Luk is an Indian programming language for writing small AI programs. A learner can start in Roman Hindi, mix in English, and share the same program with an English-speaking teammate. One grammar and one runtime give both vocabularies the same meaning.
 
@@ -47,4 +47,3 @@ These are proposed milestones. Release dates depend on testing and feedback.
 ## Launch demo
 
 Show one clock example in both languages, then a tutor that remembers the previous question. Ask learners which words felt natural and where the first error was confusing. Use these reports to prioritize aliases and error messages before adding more syntax.
-

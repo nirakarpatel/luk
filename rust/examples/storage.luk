@@ -1,0 +1,5 @@
+# Run in a writable directory. Creates two local data files.
+append_file("luk-notes.log", "Namaste!\n")
+print(read_file("luk-notes.log"))
+db_put("luk-example.lukdb", "language", "Luk")
+print(db_get("luk-example.lukdb", "language"))

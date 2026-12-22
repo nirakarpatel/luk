@@ -1,0 +1,9 @@
+x = 0
+total = 0
+repeat 10:
+    x += 1
+    total += x
+agar total == 55:
+    bolo "Sum = " + total
+warna:
+    bolo - Check the result

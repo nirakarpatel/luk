@@ -1,0 +1,8 @@
+bot = sahayak("demo", "Help beginners")
+queue prompts = ["Hello", "Explain arrays", "Ab Hindi mein"]
+answers = linkedlist()
+jabtak len(prompts) > 0:
+    question = prompts.dequeue()
+    answers.push_back(pucho(bot, question))
+har reply mein answers:
+    bolo reply

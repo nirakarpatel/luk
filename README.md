@@ -2,7 +2,7 @@
 
 **Apni Boli. Apna Code.**
 
-Luk is a small programming language built in Rust. Write programs in English, Roman Hindi, or a mix of both. The development preview includes functions, lists, loops and conversational agents.
+Luk is a small programming language built in Rust. Write programs in English, Roman Hindi, or a mix of both. The development preview includes classes, collections, background jobs, exception handling and conversational agents.
 
 ```luk
 kaam swagat(naam):
@@ -15,15 +15,16 @@ har naam mein dost:
 
 ## Try Luk on Windows
 
-Download the [Windows x64 preview 0.2.0-dev](rust/dist/luk-0.2.0-dev-windows-x64.zip) and [SHA-256 checksum](rust/dist/luk-0.2.0-dev-windows-x64.zip.sha256). Extract the ZIP and run these commands in PowerShell from the extracted folder.
+Download the [Windows x64 preview 0.4.0-dev](rust/dist/luk-0.4.0-dev-windows-x64.zip) and [SHA-256 checksum](rust/dist/luk-0.4.0-dev-windows-x64.zip.sha256). Extract the ZIP and run these commands in PowerShell from the extracted folder.
 
 ```powershell
 .\luk.exe examples\start.luk
 .\luk.exe examples\friends.luk
-.\luk.exe examples\batch.luk
+.\luk.exe examples\offline.luk
+.\LukStudio.ps1
 ```
 
-The demo agent echoes prompts and counts turns. For real inference, the tutor and team examples require a local Ollama server and an installed model. See the [language guide](rust/README.md) for setup and syntax.
+Luk Studio is the Windows editor. The embedded educational model answers a small set of Luk questions offline. The demo agent echoes prompts and counts turns. For general AI chat, the tutor and team examples require a local Ollama server and an installed model. See the [language guide](rust/README.md) for setup and syntax.
 
 ## Build from source
 
@@ -41,6 +42,7 @@ The local PowerShell development scripts assume a separate portable toolchain. S
 ## Explore
 
 - [Rust interpreter](rust/src) and [examples](rust/examples)
+- [Core language reference](rust/LANGUAGE.md) and [0.4 features](rust/FEATURES.md)
 - [Roadmap and release plan](rust/PLAN.md)
 - [Windows preview archives](rust/dist)
 

@@ -1,0 +1,11 @@
+points = tree([6, 2, 4, 4])
+points.insert(1)
+print(list(points))
+
+jobs = heap([3, 9, 1])
+print(jobs.pop())
+
+cities = graph()
+cities.connect("Pune", "Mumbai")
+cities.edge("Mumbai", "Delhi")
+print(cities.path("Pune", "Delhi"))

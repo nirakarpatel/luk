@@ -10,6 +10,9 @@ enum T {
 #[derive(Debug, Clone)]
 pub enum E {
     Lit(V),
+    Index(Box<E>, Box<E>),
+    Map(Vec<(E, E)>),
+    Not(Box<E>),
     List(Vec<E>),
     Var(String),
     Call(String, Vec<E>),
@@ -17,6 +20,9 @@ pub enum E {
 }
 #[derive(Clone, Debug)]
 pub enum S {
+    Class(String, Vec<String>, Block),
+    Try(Block, String, Block),
+    Throw(E),
     Define(String, Vec<String>, Block),
     Return(E),
     Repeat(E, Block),
@@ -24,6 +30,9 @@ pub enum S {
     Call(E),
     Print(E),
     Set(String, E),
+    Declare(String, String, bool, E),
+    Update(String, Vec<E>, String, E),
+    Flow(bool),
     If(E, Block, Block),
     While(E, Block),
 }
@@ -66,6 +75,9 @@ fn lex(s: &str) -> R<Vec<T>> {
             }
             T::Word(w)
         } else {
+            if (c == '&' || c == '|') && it.peek() == Some(&c) {
+                w.push(it.next().unwrap())
+            }
             if "=!<>".contains(c) && it.peek() == Some(&'=') {
                 w.push(it.next().unwrap())
             }
@@ -87,10 +99,33 @@ impl Parser {
     }
     fn expr(&mut self, min: u8) -> R<E> {
         let mut left = match self.0.pop_front() {
+            Some(T::Op(o)) if o == "!" => E::Not(Box::new(self.expr(6)?)),
+            Some(T::Word(w)) if w == "not" || w == "nahi" => E::Not(Box::new(self.expr(3)?)),
+            Some(T::Op(o)) if o == "{" => {
+                let mut pairs = vec![];
+                while !self.take("}") {
+                    let k = self.expr(0)?;
+                    if !self.take(":") {
+                        return Err("expected : between key and value".into());
+                    }
+                    let v = self.expr(0)?;
+                    pairs.push((k, v));
+                    if self.take("}") {
+                        break;
+                    }
+                    if !self.take(",") {
+                        return Err("expected comma or }".into());
+                    }
+                }
+                E::Map(pairs)
+            }
             Some(T::Op(o)) if o == "[" => {
                 let mut items = vec![];
                 if !self.take("]") {
                     loop {
+                        if self.take("]") {
+                            break;
+                        }
                         items.push(self.expr(0)?);
                         if self.take("]") {
                             break;
@@ -108,6 +143,9 @@ impl Parser {
                 let mut args = vec![];
                 if !self.take(")") {
                     loop {
+                        if self.take(")") {
+                            break;
+                        }
                         args.push(self.expr(0)?);
                         if self.take(")") {
                             break;
@@ -120,6 +158,7 @@ impl Parser {
                 E::Call(n, args)
             }
             Some(T::Word(n)) => match n.as_str() {
+                "null" | "khali" => E::Lit(V::Null),
                 "true" | "sach" => E::Lit(V::Bool(true)),
                 "false" | "jhooth" => E::Lit(V::Bool(false)),
                 _ => E::Var(n),
@@ -137,6 +176,35 @@ impl Parser {
             _ => return Err("expected a value".into()),
         };
         loop {
+            if self.take("[") {
+                let idx = self.expr(0)?;
+                if !self.take("]") {
+                    return Err("missing ] after index".into());
+                }
+                left = E::Index(Box::new(left), Box::new(idx));
+                continue;
+            }
+            if self.take(".") {
+                let Some(T::Word(name)) = self.0.pop_front() else {
+                    return Err("expected method name".into());
+                };
+                if !self.take("(") {
+                    left = E::Index(Box::new(left), Box::new(E::Lit(V::Text(name))));
+                    continue;
+                }
+                let mut args = vec![left];
+                while !self.take(")") {
+                    args.push(self.expr(0)?);
+                    if self.take(")") {
+                        break;
+                    }
+                    if !self.take(",") {
+                        return Err("expected comma or )".into());
+                    }
+                }
+                left = E::Call(name, args);
+                continue;
+            }
             let (op, prec) = match self.0.front() {
                 Some(T::Word(w)) => match w.as_str() {
                     "and" | "aur" => ("and".to_owned(), 2),
@@ -144,6 +212,8 @@ impl Parser {
                     "is" | "barabar" => ("==".to_owned(), 3),
                     _ => break,
                 },
+                Some(T::Op(o)) if o == "&&" => ("and".to_owned(), 2),
+                Some(T::Op(o)) if o == "||" => ("or".to_owned(), 1),
                 Some(T::Op(o)) => (
                     o.clone(),
                     match o.as_str() {
@@ -183,9 +253,22 @@ fn keyword<'a>(s: &'a str, keys: &[&str]) -> Option<&'a str> {
 }
 fn valid(n: &str) -> bool {
     matches!(lex(n).as_deref(), Ok([T::Word(_), T::End]))
-        && !matches!(n, "true" | "false" | "sach" | "jhooth")
+        && !matches!(
+            n,
+            "true" | "false" | "sach" | "jhooth" | "khali" | "null" | "not" | "nahi"
+        )
 }
 fn simple(s: &str) -> R<S> {
+    if let Some(t) = keyword(s, &["throw", "raise", "phenko"]) {
+        return Ok(S::Throw(expression(t)?));
+    }
+    if matches!(s, "break" | "ruko") {
+        return Ok(S::Flow(true));
+    }
+    if matches!(s, "continue" | "jaari") {
+        return Ok(S::Flow(false));
+    }
+
     if let Some(v) = keyword(s, &["return", "wapas", "lautaao"]) {
         return Ok(S::Return(expression(v)?));
     }
@@ -207,13 +290,31 @@ fn simple(s: &str) -> R<S> {
             "dikha", "dikhaa", "dekhao", "print", "bolo", "say", "show", "dikhao",
         ],
     ) {
+        if t.starts_with('(') && t.ends_with(')') && outside(&t[1..t.len() - 1], ',').is_some() {
+            let args = expression(&format!("[{}]", &t[1..t.len() - 1]))?;
+            return Ok(S::Print(E::Call(
+                "join".into(),
+                vec![args, E::Lit(V::Text(" ".into()))],
+            )));
+        }
         return Ok(S::Print(if let Some(msg) = t.strip_prefix('-') {
             E::Lit(V::Text(msg.trim().into()))
         } else {
             expression(t)?
         }));
     }
-    let t = keyword(s, &["let", "rakh", "maan lo", "set"]).unwrap_or(s);
+    let constant = keyword(s, &["const", "sthir"]);
+    let set_decl = s
+        .strip_prefix("set ")
+        .is_some_and(|r| r.contains('=') && !r.contains(" to "));
+    let t = if set_decl {
+        s
+    } else {
+        constant
+            .or_else(|| keyword(s, &["let", "var", "rakh", "maan lo", "set"]))
+            .unwrap_or(s)
+    };
+
     if t == s && t.contains('(') {
         if let Ok(e @ E::Call(..)) = expression(t) {
             return Ok(S::Call(e));
@@ -223,22 +324,66 @@ fn simple(s: &str) -> R<S> {
         if let Some(value) = keyword(rest.trim(), &["is", "to", "hai"]) {
             (name, value)
         } else {
-            t.split_once('=')
+            outside(t, '=')
+                .map(|i| (&t[..i], &t[i + 1..]))
                 .ok_or("try: naam = \"Asha\" or bolo - Namaste")?
         }
     } else {
-        t.split_once('=')
+        outside(t, '=')
+            .map(|i| (&t[..i], &t[i + 1..]))
             .ok_or("try: naam = \"Asha\" or bolo - Namaste")?
     };
-    let n = n.trim();
-    if !valid(n) {
-        return Err("invalid variable name".into());
+    let mut n = n.trim();
+    let mut ty = "any";
+    if let Some((name, k)) = n.split_once(':').filter(|_| !n.contains('[')) {
+        n = name.trim();
+        ty = k.trim()
+    } else if let Some((k, name)) = n.split_once(char::is_whitespace) {
+        if types(k) || matches!(k, "str" | "dict" | "linked_list") {
+            n = name.trim();
+            ty = k
+        }
     }
-    Ok(S::Set(n.into(), expression(v)?))
+    ty = match ty {
+        "dict" => "map",
+        "linked_list" => "linkedlist",
+        "str" => "string",
+        _ => ty,
+    };
+    if !types(ty) {
+        return Err(format!("unknown type {ty}"));
+    }
+    let rhs = expression(v)?;
+    if constant.is_some() || ty != "any" {
+        if !valid(n) {
+            return Err("invalid declaration".into());
+        }
+        return Ok(S::Declare(n.into(), ty.into(), constant.is_some(), rhs));
+    }
+    if valid(n) {
+        return Ok(S::Set(n.into(), rhs));
+    }
+    let mut op = "";
+    if n.ends_with(['+', '-', '*', '/', '%']) {
+        op = &n[n.len() - 1..];
+        n = n[..n.len() - 1].trim()
+    }
+    let mut dest = expression(n)?;
+    let mut keys = vec![];
+    while let E::Index(base, key) = dest {
+        keys.push(*key);
+        dest = *base
+    }
+    keys.reverse();
+    if let E::Var(name) = dest {
+        return Ok(S::Update(name, keys, op.into(), rhs));
+    }
+    Err("expected a variable or indexed collection".into())
 }
 // Delimiters inside quoted strings belong to the string.
 fn outside(s: &str, mark: char) -> Option<usize> {
     let mut q = None;
+    let mut depth = 0i32;
     let mut esc = false;
     for (i, c) in s.char_indices() {
         if esc {
@@ -251,7 +396,11 @@ fn outside(s: &str, mark: char) -> Option<usize> {
             } else if Some(c) == q {
                 q = None
             }
-        } else if c == mark {
+        } else if "([{".contains(c) {
+            depth += 1
+        } else if ")]}".contains(c) {
+            depth -= 1
+        } else if c == mark && (depth == 0 || mark == '#') {
             return Some(i);
         } else if c == '"' || c == '\'' {
             q = Some(c)
@@ -283,10 +432,33 @@ fn statement(lines: &mut Lines, d: usize, s: &str, n: usize) -> R<S> {
     let (head, tail) = outside(s, ':')
         .map(|i| (s[..i].trim(), s[i + 1..].trim()))
         .unwrap_or((s, ""));
-    if let Some(h) = keyword(head, &["function", "kaam", "def"]) {
-        if d != 0 {
-            return Err("define functions at the top level".into());
+    if matches!(head, "try" | "koshish") {
+        let first = body(lines, d, tail, n)?;
+        let Some(&(m, j, c)) = lines.front() else {
+            return Err("try needs catch error:".into());
+        };
+        if j != d {
+            return Err("align catch with try".into());
         }
+        let rest = keyword(c, &["catch", "pakdo"]).ok_or("expected catch error:")?;
+        let (name, inline) = rest.split_once(':').unwrap_or((rest, ""));
+        let name = if name.trim().is_empty() {
+            "error"
+        } else {
+            name.trim()
+        };
+        if !valid(name) {
+            return Err("invalid catch variable".into());
+        }
+        lines.pop_front();
+        return Ok(S::Try(
+            first,
+            name.into(),
+            body(lines, d, inline.trim(), m)?,
+        ));
+    }
+    let class = keyword(head, &["class", "varg"]);
+    if let Some(h) = class.or_else(|| keyword(head, &["function", "kaam", "def"])) {
         let (name, params) = h
             .strip_suffix(')')
             .and_then(|x| x.split_once('('))
@@ -302,6 +474,11 @@ fn statement(lines: &mut Lines, d: usize, s: &str, n: usize) -> R<S> {
                 }
                 names.push(x.to_string())
             }
+        }
+        if class.is_some() {
+            let methods = body(lines, d, tail, n)?;
+            if !methods.iter().all(|(_,s)|matches!(s,S::Define(_,params,_) if params.first().map(String::as_str)==Some("self"))){return Err("class methods require self as their first parameter".into())}
+            return Ok(S::Class(name.trim().into(), names, methods));
         }
         return Ok(S::Define(
             name.trim().into(),
@@ -404,18 +581,79 @@ fn block(lines: &mut Lines, d: usize) -> R<Block> {
     }
     Ok(b)
 }
-pub fn parse(src: &str) -> R<Block> {
-    let mut lines = Lines::new();
-    for (i, s) in src.trim_start_matches('\u{feff}').lines().enumerate() {
-        let t = s[..outside(s, '#').unwrap_or(s.len())].trim_end();
-        if t.is_empty() {
-            continue;
-        }
-        let d = t.len() - t.trim_start().len();
-        if t[..d].contains('\t') {
+// Physical lines inside brackets form a single logical statement.
+fn logical(src: &str) -> R<Vec<(usize, usize, String)>> {
+    let mut out = vec![];
+    let mut buf = String::new();
+    let mut stack = vec![];
+    let (mut line, mut indent) = (1, 0);
+    for (i, raw) in src.trim_start_matches('\u{feff}').lines().enumerate() {
+        let d = raw.len() - raw.trim_start().len();
+        if raw[..d].contains('\t') {
             return Err(format!("line {}: indent with spaces", i + 1));
         }
-        lines.push_back((i + 1, d, t.trim_start()))
+        if stack.is_empty() {
+            line = i + 1;
+            indent = d
+        } else {
+            buf.push(' ')
+        }
+        let mut q = None;
+        let mut escape = false;
+        for c in raw.trim().chars() {
+            if escape {
+                escape = false
+            } else if q.is_some() {
+                if c == '\\' {
+                    escape = true
+                } else if Some(c) == q {
+                    q = None
+                }
+            } else {
+                match c {
+                    '#' => break,
+                    '"' | '\'' => q = Some(c),
+                    '(' => stack.push(')'),
+                    '[' => stack.push(']'),
+                    '{' => stack.push('}'),
+                    ')' | ']' | '}' => {
+                        if stack.pop() != Some(c) {
+                            return Err(format!("line {}: unexpected {c}", i + 1));
+                        }
+                    }
+                    ';' if stack.is_empty() => {
+                        if !buf.trim().is_empty() {
+                            out.push((line, indent, buf.trim().into()))
+                        }
+                        buf.clear();
+                        line = i + 1;
+                        continue;
+                    }
+                    _ => (),
+                }
+            }
+            buf.push(c)
+        }
+        if q.is_some() {
+            return Err(format!("line {}: missing closing quote", i + 1));
+        }
+        if stack.is_empty() {
+            if !buf.trim().is_empty() {
+                out.push((line, indent, buf.trim().into()))
+            }
+            buf.clear()
+        }
     }
+    if let Some(c) = stack.last() {
+        return Err(format!("line {line}: missing {c}"));
+    }
+    Ok(out)
+}
+pub fn parse(src: &str) -> R<Block> {
+    let source = logical(src)?;
+    let mut lines = source
+        .iter()
+        .map(|(n, d, s)| (*n, *d, s.as_str()))
+        .collect();
     block(&mut lines, 0)
 }

@@ -3,6 +3,19 @@
 
 Write your first agent in English, Roman Hindi or both. Windows x64 development preview.
 
+## 0.4 development preview
+
+Start the editor with .\LukStudio.ps1 or try .\luk.exe examples\offline.luk. See [FEATURES.md](FEATURES.md) for classes, exceptions, graph algorithms, asynchronous jobs, local data storage, packages, native compilation and the embedded neural demo.
+
+## Core language
+
+Read [LANGUAGE.md](LANGUAGE.md) for variables, collections, operators, functions, modules and standalone programs.
+
+    .\luk.exe repl
+    .\luk.exe examples\linkedlist.luk
+    .\luk.exe build examples\app.luk -o squares.exe
+    .\squares.exe
+
 ## Your first conversation
 
 Run .\luk.exe examples\start.luk in PowerShell. Enter your name or press Enter for a default greeting.
@@ -92,7 +105,7 @@ Change 4 to 5 in the assignment and run again. clock is a variable you choose. I
 | agent | sahayak | Create an assistant with a model and instruction |
 | ask | pucho, poochho | Send a message and return the reply |
 
-Use spaces to indent. Put # before a comment. Use quotes for strings. The dash form prints the remaining message literally, so use dikha(-4) for a negative number. Use quotes around messages containing commas, # or apostrophes. Names are case sensitive. Use a separate line for each assignment.
+Use spaces to indent. Put # before a comment. Use quotes for strings. The dash form prints the remaining message literally, so use dikha(-4) for a negative number. Use quotes around messages containing commas, # or apostrophes. Names are case sensitive. Separate assignments with newlines or semicolons.
 
     rakh i = 1
     jabtak i <= 3:

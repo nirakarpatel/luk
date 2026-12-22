@@ -1,0 +1,7 @@
+lao "maths.luk"
+results = []
+har i mein range(1, 12):
+    agar i == 3: jaari
+    agar i > 6: ruko
+    results.push(square(i))
+bolo results

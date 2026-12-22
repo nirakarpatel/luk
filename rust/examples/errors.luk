@@ -1,0 +1,9 @@
+koshish:
+    throw "Missing score"
+pakdo problem:
+    bolo problem
+
+try:
+    print(1 / 0)
+catch reason:
+    print(reason)

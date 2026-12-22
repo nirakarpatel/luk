@@ -1,0 +1,12 @@
+sthir language = "Luk"
+int count = 3; float price = 12.5
+char grade = "A"
+bool ready = sach
+note = khali
+naam: string = "Asha"
+count += 1
+agar ready aur count > 0:
+    bolo naam + " | " + language
+    dikha(count * price)
+    bolo grade
+    bolo note

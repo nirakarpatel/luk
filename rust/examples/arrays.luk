@@ -1,0 +1,17 @@
+array marks = [92, 78, 85, 99]
+marks[1] += 2
+marks.sort()
+bolo marks
+bolo sum(marks) / len(marks)
+
+grid = array(2, array(3, 0))
+grid[0][1] = 7
+print(grid)
+
+names = [
+    "Asha",
+    "Kabir",
+]
+names.jodo("Noor")
+har naam mein names:
+    bolo "Namaste " + naam

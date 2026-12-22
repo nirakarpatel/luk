@@ -1,0 +1,9 @@
+class Student(naam, score):
+    kaam result(self):
+        agar self.score >= 40: wapas "Pass"
+        wapas "Try again"
+
+s = Student("Asha", 35)
+bolo s.result()
+s.score += 10
+print(s.naam, s.result())

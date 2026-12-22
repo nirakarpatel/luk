@@ -1,0 +1,9 @@
+linkedlist line = ["Asha", "Noor"]
+line.push_front("Kabir")
+line.insert(2, "Anaya")
+line.push_back("Dev")
+bolo line
+bolo "First served: " + line.pop_front()
+line.remove(1)
+har person mein line:
+    bolo person

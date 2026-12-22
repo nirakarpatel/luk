@@ -1,0 +1,4 @@
+print(tiny("what is luk?"))
+print(tiny("how to repeat"))
+print(tiny("create a queue"))
+print(chhota("luk kya hai"))

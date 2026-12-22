@@ -1,0 +1,20 @@
+student = {"naam": "Asha", "scores": [85, 97]}
+student["scores"][0] += 5
+student["total"] = sum(student["scores"])
+for field in keys(student):
+    print(field + " = " + student[field])
+
+history = stack()
+history.push("draft")
+history.push("review")
+print(history.pop())
+
+tasks = queue()
+tasks.enqueue("write")
+tasks.enqueue("translate")
+while len(tasks) > 0:
+    print(tasks.dequeue())
+
+tags = set(["Luk", "Rust", "Luk"])
+tags.add("AI")
+print(tags)
