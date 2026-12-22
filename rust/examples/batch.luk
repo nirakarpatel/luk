@@ -1,0 +1,4 @@
+bot = sahayak("demo", "Answer briefly")
+sawal = ["What is AI?", "Ek example do", "Aur aasaan shabdon mein?"]
+har question in sawal:
+    dikha(pucho(bot, question))

@@ -1,0 +1,6 @@
+kaam swagat(naam):
+    wapas "Namaste, " + naam + "!"
+
+maan lo dost = ["Asha", "Kabir", "Noor"]
+har naam mein dost:
+    bolo swagat(naam)

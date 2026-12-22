@@ -1,0 +1,3 @@
+rakh dost = sahayak("demo", "Hindi mein samjhao")
+dikha(pucho(dost, "Namaste!"))
+dikha(pucho(dost, "Kaise ho?"))

@@ -1,0 +1,5 @@
+let clock = 4
+if clock == 4:
+    print("It is four o'clock")
+else:
+    print("It isn't four o'clock")

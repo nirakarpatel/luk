@@ -1,0 +1,9 @@
+function greet(name):
+    return "Hello, " + name + "!"
+
+set friends to ["Asha", "Kabir", "Noor"]
+for each name in friends:
+    say greet(name)
+
+if length(friends) is 3 then:
+    repeat 2 times: say - Welcome!

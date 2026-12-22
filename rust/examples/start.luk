@@ -1,0 +1,5 @@
+mujhse pucho "Aapka naam kya hai? " -> naam
+agar naam barabar "" hai toh:
+    bolo - Namaste, dost!
+warna:
+    bolo "Namaste, " + naam + "!"

@@ -1,0 +1,3 @@
+dikha("hellom world")
+clock = 4
+agar clock==4: dikhaa - 4 bje gye h, nahi toh dikhaa -4 nahi baje h

@@ -1,0 +1,4 @@
+writer = agent("qwen2.5:0.5b", "Write a short explanation for a beginner.")
+editor = agent("qwen2.5:0.5b", "Rewrite the supplied explanation in simple Roman Hindi.")
+draft = ask(writer, "How does a rainbow form?")
+dikha(pucho(editor, draft))

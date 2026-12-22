@@ -1,0 +1,6 @@
+# Replace the model tag with a model installed on your local server.
+teacher = agent("qwen2.5:0.5b", "Teach in short, simple Hinglish.")
+sawal = padho("Apna sawal likho: ")
+agar sawal != "":
+    dikha(pucho(teacher, sawal))
+    print(ask(teacher, "Give a different example of the same idea."))

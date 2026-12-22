@@ -1,0 +1,86 @@
+/* Modern and clean styling */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #121212;
+    color: #eee;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+  }
+  
+  header {
+    background: #1f1f1f;
+    padding: 1rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    border-bottom: 2px solid #ff5722;
+    user-select: none;
+  }
+  
+  main {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+  }
+  
+  #editor-container, #output-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  #editor-container {
+    border-right: 2px solid #ff5722;
+  }
+  
+  #code-input {
+    flex: 1;
+    background: #222;
+    border: none;
+    color: #eee;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 1rem;
+    padding: 15px;
+    resize: none;
+    outline: none;
+  }
+  
+  #run-button {
+    background: #ff5722;
+    border: none;
+    color: #121212;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 0.8rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  #run-button:hover {
+    background: #e64a19;
+  }
+  
+  #output-container {
+    background: #181818;
+    padding: 10px;
+    color: #ffccbc;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 1rem;
+    overflow: auto;
+  }
+  
+  #output {
+    white-space: pre-wrap;
+  }
+  
+  footer {
+    text-align: center;
+    padding: 0.5rem;
+    font-size: 0.9rem;
+    background: #1f1f1f;
+    border-top: 2px solid #ff5722;
+    user-select: none;
+  }
+  
+  
