@@ -1,0 +1,6 @@
+# Apni Boli. Apna Code.
+naam = "Duniya"
+dikhao("Namaste, " + naam)
+
+3 baar:
+    bolo("Chalo banayein!")

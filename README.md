@@ -7,10 +7,10 @@
 <p align="center">Write programs in English, Roman Hindi, or Hinglish.<br>Start with a greeting. Build a small AI assistant. Share it as a Windows app.</p>
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/nirakarpatel/luk/main/rust/dist/luk-0.4.0-dev-windows-x64.zip"><strong>Download Luk 0.4.0-dev for Windows x64</strong></a> ·
+  <a href="https://github.com/nirakarpatel/luk/releases/download/v0.4.0-dev.2/luk-ide-windows-x64.zip"><strong>Download Luk IDE</strong></a> · <a href="https://github.com/nirakarpatel/luk/releases/download/v0.4.0-dev.2/luk-cli-windows-x64.zip">Download CLI</a> ·
   <a href="#run-your-first-program">Quick start</a> ·
   <a href="#build-a-study-assistant">AI tutorial</a> ·
-  <a href="#example-library">23 examples</a>
+  <a href="#example-library">27 examples</a>
 </p>
 
 [![IDEAZIN presents Luk Programming. Click the looping preview to watch with sound.](media/luk-loop.webp)](https://raw.githubusercontent.com/nirakarpatel/luk/main/media/Luk-IDEAZIN-60s.mp4)
@@ -19,7 +19,34 @@
 
 Luk is an Indian programming language with a Rust interpreter. It gives familiar words like `agar`, `bolo`, and `pucho` precise meanings in code. You can switch between them and their English equivalents in the same file.
 
-**Development preview.** The Windows ZIP includes the interpreter, Luk Studio, an educational neural model, and example programs. The core language runs offline. Open-ended AI conversations require a separately configured model.
+**Windows x64 · 0.4.0-dev preview 2**
+
+| Download | Choose this if you want to… |
+| --- | --- |
+| [Luk IDE](https://github.com/nirakarpatel/luk/releases/download/v0.4.0-dev.2/luk-ide-windows-x64.zip) · 40.4 MB | Write, check and run Luk in one window. The interpreter and all 27 examples are included. |
+| [Luk CLI](https://github.com/nirakarpatel/luk/releases/download/v0.4.0-dev.2/luk-cli-windows-x64.zip) · 1.1 MB | Use PowerShell or your own editor. Includes the same interpreter and examples. |
+| [Optional AI pack](https://github.com/nirakarpatel/luk/releases/download/v0.4.0-dev.2/luk-ai-windows-x64.zip) · 506.7 MB | Generate and edit code locally with Qwen Coder 0.5B. Extract beside `luk.exe` and keep the `.tools` folder intact. |
+
+### Start in Luk IDE
+
+Extract the IDE ZIP to a writable folder. Open **Luk IDE.exe**, change the name in `welcome.luk`, then press **F6** to check or **F5** to run. Try this in a new tab.
+
+```luk
+naam <- Asha
+score = 92
+agar score >= 80 toh
+    likho - Shabash, {naam}!
+```
+
+The output is `Shabash, Asha!`. For AI assistance, install the optional pack, reopen the IDE and press **Ctrl+J**. Ask for a small change such as “Add a second message for scores below 80.” Press **Ctrl+Enter** and review the suggestion before running it.
+
+[IDE shortcuts](rust/ide/README.md) · [Language guide](rust/EXPANDED.md) · [Checksums](site/downloads/SHA256SUMS.txt)
+
+### Explore the Luk website
+
+[![Luk landing page with the illuminated Luk logo and the words Apni Boli. Apna Code.](site-preview.png)](site/)
+
+[Download the complete offline website](https://github.com/nirakarpatel/luk/releases/download/v0.4.0-dev.2/Luk-Landing-Page.zip), extract it and open `index.html`. It includes all three Windows packages. The [website source](site/) links to the release downloads. Open the homepage without a section link to see the logo animation. It respects reduced motion preferences.
 
 [Story](#the-story-of-luk) · [Install](#run-your-first-program) · [Studio](#luk-studio-and-the-interactive-shell) · [Syntax](#how-to-read-luk) · [AI](#build-a-study-assistant) · [Applications](#share-a-program) · [Troubleshooting](#troubleshooting) · [Source](#inside-the-interpreter)
 
@@ -69,10 +96,10 @@ The [first repository snapshot](https://github.com/nirakarpatel/luk/commit/30db7
 
 ### 1. Get the Windows preview
 
-Download the [Windows x64 ZIP](https://raw.githubusercontent.com/nirakarpatel/luk/main/rust/dist/luk-0.4.0-dev-windows-x64.zip). To verify it, open PowerShell in the download folder and compare the result below with the [published SHA-256 checksum](rust/dist/luk-0.4.0-dev-windows-x64.zip.sha256).
+Download the [CLI ZIP](https://github.com/nirakarpatel/luk/releases/download/v0.4.0-dev.2/luk-cli-windows-x64.zip) or use the interpreter included in Luk IDE. To verify the CLI archive, compare the following command’s output with the [published SHA-256 checksum](site/downloads/SHA256SUMS.txt).
 
 ```powershell
-Get-FileHash .\luk-0.4.0-dev-windows-x64.zip -Algorithm SHA256
+Get-FileHash .\luk-cli-windows-x64.zip -Algorithm SHA256
 ```
 
 Extract the ZIP. Open PowerShell **in the extracted folder containing `luk.exe`**. You can leave the compiler and Python uninstalled for this walkthrough.
@@ -120,6 +147,8 @@ Namaste, Noor!
 Add your name inside the brackets and run the file again. The loop automatically calls the function once for each name. The `check` command parses the file and resolves imports. Errors such as a missing variable or an invalid index show up when the program runs.
 
 ## Luk Studio and the interactive shell
+
+Luk Studio is the earlier PowerShell editor in the [original 0.4 archive](rust/dist/luk-0.4.0-dev-windows-x64.zip). For the new desktop editor, see [Luk IDE](#start-in-luk-ide).
 
 | To do this | Use this |
 | --- | --- |
@@ -270,7 +299,7 @@ Start your local Ollama server with a model you already have installed. Open [tu
 
 Ask *“What is a queue?”* The tutor sends a second request for another example using the same conversation. In [team.luk](rust/examples/team.luk), one agent writes an explanation and the program passes that text to a second agent for translation.
 
-Luk sends the selected agent’s instructions and turn history to `http://127.0.0.1:11434/api/chat` with a 90-second timeout per request. History lasts for the process. Check the server’s model and privacy settings before sharing sensitive prompts. The ZIP contains the miniature model only. Install the Ollama server and any larger models separately.
+Luk sends the selected agent’s instructions and turn history to `http://127.0.0.1:11434/api/chat` with a 90-second timeout per request. History lasts for the process. Check the server’s model and privacy settings before sharing sensitive prompts. The optional IDE AI pack runs separately from this Ollama example. Install the Ollama server and any larger models separately.
 
 ## More ways to build
 
@@ -375,6 +404,7 @@ Each link opens an included program. To try one, run `.\luk.exe examples\filenam
 
 | Explore | Programs |
 | --- | --- |
+| New in this preview | [Hinglish input](rust/examples/boli.luk) · [Data](rust/examples/data.luk) · [Pipelines](rust/examples/pipeline.luk) · [Study coach](rust/examples/mentor.luk) |
 | Start here | [Your name](rust/examples/start.luk) · [Clock](rust/examples/clock.luk) · [English conditions](rust/examples/english.luk) · [Variables](rust/examples/variables.luk) |
 | Functions and repetition | [Friends](rust/examples/friends.luk) · [Everyday English](rust/examples/everyday.luk) · [Math module](rust/examples/maths.luk) · [App using the module](rust/examples/app.luk) |
 | Organize data | [Arrays](rust/examples/arrays.luk) · [Linked lists](rust/examples/linkedlist.luk) · [Stacks, queues and maps](rust/examples/structures.luk) · [Trees, heaps and graphs](rust/examples/algorithms.luk) |

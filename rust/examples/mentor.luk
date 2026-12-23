@@ -1,0 +1,34 @@
+# Luk Study Coach • name, functions, lists, maps, statistics and a local LLM
+kaam passed lo score
+    wapas score >= 40
+
+kaam improve lo score
+    wapas clamp(score + 5, 0, 100)
+
+kaam total lo running, score
+    wapas running + score
+
+suno - Aapka naam? -> naam
+agar naam == "" toh
+    naam <- Dost
+
+scores = [36, 72, 88, 95, 62]
+updated = badlo(scores, improve)
+passed_scores = chuno(updated, passed)
+points = sameto(updated, total, 0)
+report = {"name": naam, "marks": updated, "average": ausat(updated)}
+likho - Namaste {naam}!
+likho - Marks after practice: {updated}
+likho - Passed: {len(passed_scores)} of {len(scores)}
+likho - Total {points} | Average {ausat(updated)} | Median {median(updated)}
+bolo to_json(report)
+
+role <- You are a kind teacher. Write only one short study tip.
+coach = llm("local", role)
+question <- {naam} scored {points} out of 500. Give a practical study tip.
+koshish
+    advice = prompt(coach, question)
+    likho - Coach says: {advice}
+pakdo reason
+    likho - Model unavailable: {reason}
+    likho - Review your lowest score first.

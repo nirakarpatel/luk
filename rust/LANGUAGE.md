@@ -133,3 +133,7 @@ build packages the interpreter and combined UTF-8 source in one executable for t
 ## Examples to try
 
 Start with variables.luk, arrays.luk, linkedlist.luk and structures.luk. Then try app.luk for modules and agent_queue.luk for an offline assistant processing a queue.
+
+## Hinglish syntax, pipelines and local AI
+
+See [the expanded guide](EXPANDED.md) for quote-free messages, functions, data processing, JSON and local LLM examples.

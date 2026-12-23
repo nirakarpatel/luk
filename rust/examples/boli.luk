@@ -1,0 +1,16 @@
+# No quotation marks, colons or parentheses needed here.
+naam <- Asha
+dost <- Kabir
+likho - Namaste {naam} aur {dost}!
+
+kaam swagat lo visitor
+    likho - Kaise ho, {visitor}?
+
+har person mein [naam, dost]
+    swagat(person)
+
+marks = 82
+agar marks >= 80 toh
+    likho - Shabash {naam}! Tumhare {marks} marks hain.
+warna
+    likho - Ek baar aur koshish karo.

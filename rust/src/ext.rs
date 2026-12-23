@@ -155,6 +155,6 @@ pub fn extra(n: &str, a: &[V]) -> R<V> {
                 .map_err(|e| e.to_string())?;
             Ok(Null)
         }
-        _ => Err(format!("unknown function or wrong arguments for {n}")),
+        _ => standard::standard(n,a),
     }
 }

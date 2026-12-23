@@ -1,0 +1,5 @@
+runtime/
+cache/
+__pycache__/
+workspace/*
+!workspace/welcome.luk

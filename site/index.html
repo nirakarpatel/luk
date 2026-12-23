@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0e10"><meta name="description" content="Learn Luk in English, Roman Hindi or Hinglish. Download the Windows interpreter and Luk IDE, explore the syntax and set up local AI.">
+<title>Luk — Apni Boli. Apna Code.</title><link rel="icon" href="assets/luk.svg"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/downloads.js"></script><script defer src="assets/site.js"></script></head>
+<body>
+<script>if(!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('boot');setTimeout(()=>document.documentElement.classList.remove('boot'),2100)}</script>
+<div class="loader" aria-hidden="true"><div class="loaderInner">
+<svg width="110" height="110" viewBox="0 0 100 100" fill="none"><path fill="#95ffcf" d="M2 87L32 13H57L27 87Z"/><path fill="#168562" d="M27 87L36 65L47 87Z"/><path fill="#45dba4" d="M36 65H75L66 87H47Z"/><path fill="#95ffcf" d="M74 45H97L90 62H67Z"/></svg>
+<div class="meter"></div><div class="loadtext">LOADING LUK</div></div></div><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="index.html"><img src="assets/luk.svg" width="39" height="39" alt="">Luk</a>
+<div id="menu"><a href="#language">Language</a><a href="#ide">Luk IDE</a><a href="#setup">Setup</a></div>
+<div class="navRight"><a href="https://github.com/nirakarpatel/luk" class="github" aria-label="Luk on GitHub" title="View source on GitHub"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.12c-3.1.67-3.76-1.31-3.76-1.31-.51-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.71 2.62 1.22 3.26.93.1-.72.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.11-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.54.22 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.62 5.23-5.11 5.51.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a>
+<a class="btn small" href="#download">Download <i data-i="down"></i></a><button id="mobile" aria-expanded="false" aria-controls="menu" aria-label="Navigation"><i data-i="menu"></i></button></div></nav><div id="pageMeter"></div></header>
+<main id="main">
+<div class="intro"><div class="sky" aria-hidden="true"></div><div class="wrap hero"><div class="lead">
+<a class="badge" href="#download"><b></b> Luk 0.4 <span>Developer preview</span><i data-i="arrow"></i></a>
+<h1><span>Apni Boli.</span><br><em>Apna Code.</em></h1>
+<p>Luk is a programming language built in Rust. Write your first script or build a local AI agent in English, Hindi or Hinglish.</p>
+<div class="actions"><a class="btn" href="#download"><i data-i="down"></i>Download Luk</a><a class="btn alt" href="#setup"><i data-i="book"></i>Setup guide</a></div>
+</div><div class="art"><img src="assets/keys.svg" alt="A floating Luk key with a luminous mint logo surrounded by code, braces and enter keys" width="740" height="610"></div></div></div>
+<section id="language"><div class="wrap split"><div><div class="kicker">THE LANGUAGE</div><h2>Write it your way.</h2>
+<p>The same program, three ways to say it. Write Hindi in Roman letters or mix familiar words from both languages.</p>
+<div class="choices" id="dialects"><button aria-pressed="true">Hinglish</button><button>Hindi</button><button>English</button></div>
+<a class="link" href="#ide">Explore Luk IDE <i data-i="arrow"></i></a></div>
+<div class="editor"><div class="bar"><i data-i="code"></i><span id="filename">hello.luk</span><button id="copycode" class="quiet" aria-label="Copy code"><i data-i="copy"></i>Copy</button></div>
+<pre id="sample"></pre>
+<div class="console"><div>OUTPUT</div><samp id="result"></samp></div></div>
+</div></section>
+<section id="ide"><div class="wrap"><div class="kicker">LUK IDE</div><div class="row"><h2>From prompt to program.</h2><a class="link" href="#download">Get the IDE <i data-i="arrow"></i></a></div>
+<p>Ask Luk AI to draft a program, review the changes and press F5 to run it. Code suggestions, a console and a local model work together on your computer.</p>
+<div class="stage"><div class="windowBar"><span></span><span></span><span></span><b>luk-ide / workspace</b></div><button id="zoom" aria-label="Expand IDE screenshot"><i data-i="zoom"></i></button><img src="assets/assist.png" width="1450" height="880" loading="lazy" alt="Luk IDE with an inline code suggestion and a locally generated loop"></div>
+<div class="features"><article><i data-i="code"></i><h3>Inline suggestions</h3><p>Type <code>aga</code> to preview a conditional block. Press Tab to insert it.</p></article><article><i data-i="spark"></i><h3>Prompt in context</h3><p>Select a few lines and press Ctrl+I. Describe the edit and compare both versions.</p></article><article><i data-i="term"></i><h3>Run and debug</h3><p>Check syntax with F6. Send a console error to Luk AI for a proposed fix.</p></article></div></div></section>
+<section id="download"><div class="wrap"><div class="kicker">DOWNLOADS</div><h2>Start building with Luk.</h2><p>Windows x64 · Version 0.4.0-dev · Portable ZIPs</p><div class="downloadGrid">
+<article class="featured"><i data-i="layout"></i><small>RECOMMENDED</small><h3>Luk IDE</h3><p>A visual editor with the Luk interpreter, inline suggestions and 27 examples included.</p><a class="btn" href="https://github.com/nirakarpatel/luk/releases/download/v0.4.0-dev.2/luk-ide-windows-x64.zip" data-pkg="ide" download><i data-i="down"></i>Download IDE</a></article>
+<article><i data-i="term"></i><h3>Luk Language</h3><p>The standalone interpreter, interactive shell and examples for your own editor or terminal.</p><a class="btn alt" href="https://github.com/nirakarpatel/luk/releases/download/v0.4.0-dev.2/luk-cli-windows-x64.zip" data-pkg="cli" download><i data-i="down"></i>Download Luk CLI</a></article>
+</div>
+<div class="row under"><a class="link" href="#setup">Installation guide <i data-i="arrow"></i></a><a href="downloads/SHA256SUMS.txt" download>SHA-256 checksums ↓</a></div></div></section>
+<section id="setup"><div class="wrap split"><div><div class="kicker">SETUP</div><h2>Your first minute.</h2><p>Pick the IDE for a visual editor or the standalone language for PowerShell. Luk IDE includes the interpreter.</p></div>
+<div class="guide"><details open><summary>Set up Luk IDE</summary><ol class="steps"><li>Download the IDE ZIP and choose <strong>Extract All</strong>. Keep the files together in a writable folder.</li><li>Open <strong>Luk IDE.exe</strong> and edit the name in <code>welcome.luk</code>.</li><li>Press <strong>F5</strong> to run. Your greeting appears in Output.</li></ol></details>
+<details><summary>Set up the Luk language</summary><p>Extract the CLI ZIP. Open PowerShell in the extracted folder and run the first command to try an example. The second starts the interactive shell.</p><pre>.\luk.exe examples\boli.luk
+.\luk.exe repl</pre><p>Enter <code>likho - Namaste!</code> to print a greeting. Type <code>:quit</code> to exit.</p></details>
+<details><summary>Enable local AI in the IDE</summary><p>Extract the optional AI ZIP into the same folder as <code>luk.exe</code>. It adds a <code>.tools</code> folder with Qwen Coder 0.5B and its CPU runner. Reopen the IDE, type a request in Luk AI and press Ctrl+Enter. Review the result before running it.</p><a class="link" href="https://github.com/nirakarpatel/luk/releases/download/v0.4.0-dev.2/luk-ai-windows-x64.zip" data-pkg="ai" download>Download AI pack</a></details></div></div></section>
+<dialog><button aria-label="Close preview">×</button><img src="assets/assist.png" alt="Expanded Luk IDE workspace"></dialog></main>
+<footer><div class="wrap"><a href="index.html" class="brand"><img src="assets/luk.svg" width="30" height="30" alt="">Luk</a><span>© 2026 IDEAZIN Group of Technologies. All rights reserved.</span><a href="#setup">Setup guide</a><a href="https://github.com/nirakarpatel/luk">GitHub ↗</a></div></footer>
+</body></html>

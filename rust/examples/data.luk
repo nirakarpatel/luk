@@ -1,0 +1,17 @@
+kaam square lo n
+    wapas n * n
+kaam keep lo n
+    wapas n >= 4
+kaam add2 lo total, n
+    wapas total + n
+
+values_in = [1, 2, 3, 4, 5]
+squares = map(values_in, square)
+selected = filter(squares, keep)
+likho - Squares: {squares}
+likho - Total: {reduce(selected, add2, 0)}
+likho - Median: {median(selected)}
+likho - Spread: {stdev(selected)}
+message <- red blue red green
+bolo frequencies(words(message))
+bolo to_json({"scores": selected, "mean": mean(selected)})

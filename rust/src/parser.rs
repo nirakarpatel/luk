@@ -75,7 +75,9 @@ fn lex(s: &str) -> R<Vec<T>> {
             }
             T::Word(w)
         } else {
-            if (c == '&' || c == '|') && it.peek() == Some(&c) {
+            if ((c == '&' || c == '|' || c == '*') && it.peek() == Some(&c))
+                || (c == '|' && it.peek() == Some(&'>'))
+            {
                 w.push(it.next().unwrap())
             }
             if "=!<>".contains(c) && it.peek() == Some(&'=') {
@@ -184,12 +186,20 @@ impl Parser {
                 left = E::Index(Box::new(left), Box::new(idx));
                 continue;
             }
-            if self.take(".") {
+            let pipe = min == 0
+                && (self.take("|>")
+                    || matches!(self.0.front(),Some(T::Word(s)) if s=="phir")
+                        && self.0.pop_front().is_some());
+            if pipe || self.take(".") {
                 let Some(T::Word(name)) = self.0.pop_front() else {
                     return Err("expected method name".into());
                 };
                 if !self.take("(") {
-                    left = E::Index(Box::new(left), Box::new(E::Lit(V::Text(name))));
+                    left = if pipe {
+                        E::Call(name, vec![left])
+                    } else {
+                        E::Index(Box::new(left), Box::new(E::Lit(V::Text(name))))
+                    };
                     continue;
                 }
                 let mut args = vec![left];
@@ -220,6 +230,7 @@ impl Parser {
                         "==" | "!=" | "<" | ">" | "<=" | ">=" => 3,
                         "+" | "-" => 4,
                         "*" | "/" | "%" => 5,
+                        "**" => 6,
                         _ => break,
                     },
                 ),
@@ -229,7 +240,11 @@ impl Parser {
                 break;
             }
             self.0.pop_front();
-            left = E::Bin(op, Box::new(left), Box::new(self.expr(prec + 1)?))
+            left = if op == "**" {
+                E::Call("pow".into(), vec![left, self.expr(prec)?])
+            } else {
+                E::Bin(op, Box::new(left), Box::new(self.expr(prec + 1)?))
+            }
         }
         Ok(left)
     }
@@ -258,7 +273,48 @@ fn valid(n: &str) -> bool {
             "true" | "false" | "sach" | "jhooth" | "khali" | "null" | "not" | "nahi"
         )
 }
+// Luk message syntax allows literal prose and {expressions}.
+fn message(mut s: &str) -> R<E> {
+    let mut parts = vec![];
+    while let Some((text, tail)) = s.split_once('{') {
+        let (code, rest) = tail
+            .split_once('}')
+            .ok_or("close the message expression with }")?;
+        parts.push(E::Lit(V::Text(text.into())));
+        parts.push(expression(code.trim())?);
+        s = rest;
+    }
+    parts.push(E::Lit(V::Text(s.into())));
+    Ok(E::Call(
+        "join".into(),
+        vec![E::List(parts), E::Lit(V::Text(String::new()))],
+    ))
+}
 fn simple(s: &str) -> R<S> {
+    if let Some(t) = s
+        .strip_prefix("likho - ")
+        .or_else(|| s.strip_prefix("write - "))
+    {
+        return Ok(S::Print(message(t)?));
+    }
+    if let Some((name, t)) = s.split_once(" <- ") {
+        if valid(name.trim()) {
+            return Ok(S::Set(name.trim().into(), message(t)?));
+        }
+    }
+    if let Some(t) = s.strip_prefix("suno - ") {
+        let (msg, name) = t
+            .rsplit_once(" -> ")
+            .ok_or("try: suno - Your name? -> naam")?;
+        if !valid(name.trim()) {
+            return Err("expected a variable after ->".into());
+        }
+        return Ok(S::Set(
+            name.trim().into(),
+            E::Call("input".into(), vec![message(&format!("{msg} "))?]),
+        ));
+    }
+
     if let Some(t) = keyword(s, &["throw", "raise", "phenko"]) {
         return Ok(S::Throw(expression(t)?));
     }
@@ -460,8 +516,9 @@ fn statement(lines: &mut Lines, d: usize, s: &str, n: usize) -> R<S> {
     let class = keyword(head, &["class", "varg"]);
     if let Some(h) = class.or_else(|| keyword(head, &["function", "kaam", "def"])) {
         let (name, params) = h
-            .strip_suffix(')')
-            .and_then(|x| x.split_once('('))
+            .split_once(" lo ")
+            .filter(|(name, _)| valid(name))
+            .or_else(|| h.strip_suffix(')').and_then(|x| x.split_once('(')))
             .ok_or("try: kaam greet(naam):")?;
         if !valid(name.trim()) {
             return Err("invalid function name".into());

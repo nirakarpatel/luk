@@ -1,0 +1,10 @@
+kaam passing lo mark
+    wapas mark >= 40
+
+kaam bonus lo mark
+    wapas min([100, mark + 5])
+
+marks = [38, 55, 80, 95]
+result = marks phir chuno(passing) phir badlo(bonus) phir ausat
+likho - Updated average is {result}
+bolo 2 ** 10

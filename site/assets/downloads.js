@@ -1,0 +1,1 @@
+const packages={"cli": ["luk-cli-windows-x64.zip", 1.1, "5aab00e18b91326462dd25b3cb4c7f13c3752d26c5ffb2be13a1493c281cb2a8"], "ide": ["luk-ide-windows-x64.zip", 40.4, "a875648985308f757fdb72fded1573273850ee81bb242b45971d648e7ac4b51a"], "ai": ["luk-ai-windows-x64.zip", 506.7, "900ce0943f8351eb673004f4384f4e4cfa84e2bb30bfde7b3dc7742582516837"]}

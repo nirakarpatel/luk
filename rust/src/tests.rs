@@ -360,3 +360,60 @@ fn class_values() {
 fn async_failure_can_be_caught() {
     assert_eq!(run("function bad(): throw 'problem'\nj=spawn('bad')\ntry: print(await(j))\ncatch e: print(e.contains('problem'))").unwrap(),"true\n")
 }
+
+#[test]
+fn luk_messages_and_functions() {
+    assert_eq!(
+        run(
+            "naam <- Asha\nkaam double lo x\n    wapas x * 2\nlikho - Namaste {naam}, {double(5)}!"
+        )
+        .unwrap(),
+        "Namaste Asha, 10!\n"
+    );
+    assert!(run("likho - {missing}").is_err());
+    assert!(run("likho - {1 + }").is_err());
+}
+#[test]
+fn luk_data_flow() {
+    let code="kaam twice lo x\n    wapas x * 2\nkaam big lo x\n    wapas x > 3\nkaam add2 lo a, b\n    wapas a + b\nxs = [1, 2, 3]\nys = badlo(xs, twice)\nbolo chuno(ys, big)\nbolo reduce(ys, add2, 0)\nbolo any(ys, big)\nbolo all(xs, big)\nbolo map([], twice)\nbolo map()";
+    assert_eq!(run(code).unwrap(), "[4, 6]\n12\ntrue\nfalse\n[]\n{}\n");
+    assert!(run("bolo filter([], \"missing\")").is_err());
+}
+#[test]
+fn luk_data_tools() {
+    assert_eq!(run("bolo median([8, 2, 5, 4])\nbolo ausat([1, 3])\nbolo stdev([1, 3])\nbolo slice(\"a🌙bc\", 1, -1)\nbolo sorted([4,2,3])\nbolo flatten([[1],[2]])\nbolo from_json(to_json({\"x\": [7]}))[\"x\"][0]").unwrap(),"4.5\n2\n1\n🌙b\n[2, 3, 4]\n[1, 2]\n7\n");
+    assert!(run("bolo log(-3)").is_err());
+    assert!(run("bolo mean([])").is_err());
+}
+
+#[test]
+fn expressions_in_text_and_old_programs() {
+    assert_eq!(
+        run("x = 4\nnaam <- Asha\nlikho - {naam} has {x + 5} apples\nbolo - {naam}").unwrap(),
+        "Asha has 9 apples\n{naam}\n"
+    );
+    assert_eq!(
+        run("bot = llm(\"demo\", \"role\")\nbolo prompt(bot,\"test\")").unwrap(),
+        "[demo 1] test\n"
+    );
+    assert!(run("x = from_json(\"broken\")").is_err());
+    assert_eq!(run("bolo slice([1,2,3],-2,10)\nbolo zip([1,2],[3])\nbolo words(\"A   B\")\nbolo count(\"abab\", \"ab\")").unwrap(),"[2, 3]\n[[1, 3]]\n[A, B]\n2\n");
+}
+#[test]
+fn samples_check() {
+    for src in [
+        include_str!("../examples/mentor.luk"),
+        include_str!("../examples/data.luk"),
+        include_str!("../examples/boli.luk"),
+    ] {
+        parse(src).unwrap();
+    }
+}
+
+#[test]
+fn pipelines_and_power() {
+    let src="kaam double lo n\n    wapas n * 2\nxs = [1, 2, 3]\nbolo xs phir badlo(double) phir sum\nbolo 1+2 |> double\nbolo 2 ** 3 ** 2\nbolo(-2 ** 2)\nbolo 2 ** -1";
+    assert_eq!(run(src).unwrap(), "12\n6\n512\n-4\n0.5\n");
+    assert!(run("bolo 2 phir").is_err());
+}
+

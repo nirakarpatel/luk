@@ -1,6 +1,8 @@
 mod ext;
+mod local;
 mod native;
 mod packages;
+mod standard;
 mod tiny;
 #[derive(Clone, Debug)]
 pub struct MaxHeap(std::collections::BinaryHeap<i64>);
@@ -116,7 +118,9 @@ impl Agent {
     fn ask(&mut self, prompt: &str, endpoint: &str) -> R<String> {
         let mut turns = self.history.clone();
         turns.push(json!({"role":"user","content":prompt}));
-        let answer = if self.model == "demo" {
+        let answer = if self.model == "local" {
+            local::generate(&turns)?
+        } else if self.model == "demo" {
             format!("[demo {}] {}", turns.len() / 2, prompt)
         } else {
             let body = json!({"model":self.model,"messages":turns,"stream":false}).to_string();
@@ -238,6 +242,13 @@ impl VM<'_> {
             E::Bin(o, a, b) => binary(o, self.eval(a)?, self.eval(b)?),
             E::Call(n, params) => {
                 if !self.functions.contains_key(n) {
+                    if matches!(
+                        n.as_str(),
+                        "badlo" | "chuno" | "sameto" | "filter" | "reduce" | "any" | "all"
+                    ) || (n == "map" && params.len() == 2)
+                    {
+                        return self.pipeline(n, params);
+                    }
                     if mutator(n) {
                         let Some(E::Var(target)) = params.first() else {
                             return Err(format!("{n} requires a named collection"));
@@ -372,7 +383,7 @@ impl VM<'_> {
                         .ok_or("enter a number like 42".into()),
                     ("number" | "sankhya", [V::N(v)]) => Ok(V::N(*v)),
                     ("text" | "shabd", [x]) => Ok(V::Text(x.show())),
-                    ("agent" | "sahayak", [V::Text(model), V::Text(role)]) => {
+                    ("agent" | "sahayak" | "llm", [V::Text(model), V::Text(role)]) => {
                         let id = self.agents.len();
                         self.agents.push(Agent {
                             model: model.clone(),
@@ -380,7 +391,7 @@ impl VM<'_> {
                         });
                         Ok(V::Agent(id))
                     }
-                    ("ask" | "pucho" | "poochho", [V::Agent(i), V::Text(t)]) => self
+                    ("ask" | "pucho" | "poochho" | "prompt", [V::Agent(i), V::Text(t)]) => self
                         .agents
                         .get_mut(*i)
                         .ok_or("agent belongs to another worker")?
@@ -587,7 +598,16 @@ fn repl() -> R<()> {
         if line.trim() == ":quit" {
             break;
         }
-        let block = !buf.is_empty() || line.trim_end().ends_with(':');
+        let head = line.trim();
+        let natural = !head.contains(':')
+            && ([
+                "kaam ", "agar ", "har ", "jabtak ", "dohrao ", "jab tak ", "varg ",
+            ]
+            .iter()
+            .any(|k| head.starts_with(k))
+                || head == "koshish"
+                || head.ends_with(" baar") && head.split_whitespace().count() == 2);
+        let block = !buf.is_empty() || head.ends_with(':') || natural;
         buf.push_str(&line);
         if block && !line.trim().is_empty() {
             continue;
