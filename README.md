@@ -19,6 +19,10 @@
 
 Luk is an Indian programming language with a Rust interpreter. It gives familiar words like `agar`, `bolo`, and `pucho` precise meanings in code. You can switch between them and their English equivalents in the same file.
 
+## Download and set up Luk
+
+The Luk website provides Windows downloads and step-by-step setup guides for Luk IDE and the Luk command-line interface (CLI). Choose **Luk IDE** for a built-in editor or **Luk CLI** to work in your own terminal. You only need one download to start.
+
 **Windows x64 · 0.4.0-dev preview 2**
 
 | Download | Choose this if you want to… |
@@ -40,13 +44,13 @@ agar score >= 80 toh
 
 The output is `Shabash, Asha!`. For AI assistance, install the optional pack, reopen the IDE and press **Ctrl+J**. Ask for a small change such as “Add a second message for scores below 80.” Press **Ctrl+Enter** and review the suggestion before running it.
 
-[IDE shortcuts](rust/ide/README.md) · [Language guide](rust/EXPANDED.md) · [Checksums](site/downloads/SHA256SUMS.txt)
+[IDE shortcuts](rust/ide/README.md) · [Language guide](rust/EXPANDED.md) · [Checksums](https://github.com/nirakarpatel/luk/releases/download/v0.4.0-dev.2/SHA256SUMS.txt)
 
-### Explore the Luk website
+### Start in PowerShell
 
-[![Luk landing page with the illuminated Luk logo and the words Apni Boli. Apna Code.](site-preview.png)](site/)
-
-[Download the complete offline website](https://github.com/nirakarpatel/luk/releases/download/v0.4.0-dev.2/Luk-Landing-Page.zip), extract it and open `index.html`. It includes all three Windows packages. The [website source](site/) links to the release downloads. Open the homepage without a section link to see the logo animation. It respects reduced motion preferences.
+1. Extract the CLI ZIP and open PowerShell in the folder containing `luk.exe`.
+2. Run `.\luk.exe examples\start.luk` and enter your name when prompted.
+3. Run `.\luk.exe repl` to open the interactive shell.
 
 [Story](#the-story-of-luk) · [Install](#run-your-first-program) · [Studio](#luk-studio-and-the-interactive-shell) · [Syntax](#how-to-read-luk) · [AI](#build-a-study-assistant) · [Applications](#share-a-program) · [Troubleshooting](#troubleshooting) · [Source](#inside-the-interpreter)
 
@@ -96,7 +100,7 @@ The [first repository snapshot](https://github.com/nirakarpatel/luk/commit/30db7
 
 ### 1. Get the Windows preview
 
-Download the [CLI ZIP](https://github.com/nirakarpatel/luk/releases/download/v0.4.0-dev.2/luk-cli-windows-x64.zip) or use the interpreter included in Luk IDE. To verify the CLI archive, compare the following command’s output with the [published SHA-256 checksum](site/downloads/SHA256SUMS.txt).
+Download the [CLI ZIP](https://github.com/nirakarpatel/luk/releases/download/v0.4.0-dev.2/luk-cli-windows-x64.zip) or use the interpreter included in Luk IDE. To verify the CLI archive, compare the following command’s output with the [published SHA-256 checksum](https://github.com/nirakarpatel/luk/releases/download/v0.4.0-dev.2/SHA256SUMS.txt).
 
 ```powershell
 Get-FileHash .\luk-cli-windows-x64.zip -Algorithm SHA256
